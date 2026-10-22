@@ -1,0 +1,4 @@
+interface:
+  display_name: "PPT网页制作"
+  short_description: "制作可讲述、可交互、可离线的网页式PPT，并持续沉淀项目经验"
+  default_prompt: "使用 $ppt-web-presentation，依据我的原稿与演讲场景制作或优化网页式PPT，保留内容重点，设计有叙事作用的视觉和交互，并完成验证交付。"
