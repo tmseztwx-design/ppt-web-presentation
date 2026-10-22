@@ -24,6 +24,7 @@ def validate(root: Path) -> tuple[list[str], int, int]:
         'agents/openai.yaml', 'assets/project-brief.md',
         'references/content-to-stage.md', 'references/composition-grammar.md',
         'references/theme-and-motion.md', 'references/production-playbook.md',
+        'references/presenter-and-rehearsal.md', 'references/output-adapters.md',
         'references/visual-patterns.md', 'references/lessons.md',
         'references/maintenance.md', 'references/ppt-master-license.txt',
     )
