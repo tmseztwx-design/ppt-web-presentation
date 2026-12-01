@@ -2,7 +2,7 @@
 
 把文稿转成由讲者掌握节奏、帮助观众理解的网页式PPT。
 
-当前技能版本：**1.5.0**（2026-12-01）。
+当前技能版本：**1.6.0**（2026-12-01）。
 
 这是一套供AI制作代理读取的技能与方法库，覆盖内容转译、视觉叙事、关系构图、交互状态、动效、屏幕适配、验收及离线交付。制作时由代理使用所在环境的文件、浏览器和开发工具完成实现；仓库本身不附带通用的一键生成器。
 
@@ -62,6 +62,7 @@ git clone https://github.com/tmseztwx-design/ppt-web-presentation.git "$HOME/.co
 | [SKILL.md](SKILL.md) | 技能入口、核心决策与按需读取路线 |
 | [content-to-stage.md](references/content-to-stage.md) | 原稿到展示、理解变化、内容去向与分步编排 |
 | [research-arrangement-example.md](references/research-arrangement-example.md) | 使用章节树、原稿证据和讲者停点编排研究汇报 |
+| [presentation-design-practice.md](references/presentation-design-practice.md) | 多部作品中的讲述编排、液态玻璃、线条分合、曲折时间轴与主题分镜 |
 | [publicis-case-study.md](references/publicis-case-study.md) | 品牌章节、关系动效、按键归属和交付复验的实例 |
 | [composition-grammar.md](references/composition-grammar.md) | 关系到空间、图表分流、图片叙事与构图验收 |
 | [theme-and-motion.md](references/theme-and-motion.md) | 论证与视觉、全篇节奏、主题材质与语义动效 |
