@@ -16,5 +16,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Check skill package
-        run: python scripts/validate_skill.py
+      - name: Check skill package and catalog
+        run: |
+          python scripts/validate_skill.py
+          python scripts/library.py check
+      - name: Exercise offline motion packages in Chrome
+        run: python scripts/check_motion.py

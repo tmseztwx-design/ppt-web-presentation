@@ -1,0 +1,10 @@
+{
+  "id": "tile-flip",
+  "before": "开篇",
+  "beforeNote": "章节题签",
+  "after": "新一章",
+  "afterRight": "新证据",
+  "note": "第二章",
+  "columns": 9,
+  "rows": 5
+}

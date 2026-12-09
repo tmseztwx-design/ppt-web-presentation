@@ -1,0 +1,9 @@
+{
+  "id": "evidence-highlight",
+  "labels": [
+    "保持原始标题",
+    "本段支持当前观点",
+    "下一段是限定条件"
+  ],
+  "active": 1
+}
