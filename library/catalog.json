@@ -1,0 +1,551 @@
+[
+  {
+    "id": "tile-flip",
+    "title": "方块翻面换字",
+    "category": "转场动效",
+    "kind": "motion",
+    "path": "转场动效/tile-flip",
+    "aliases": [
+      "方块翻面",
+      "红白方块",
+      "方块墙",
+      "翻块转场"
+    ],
+    "summary": "固定网格上从外向内交替翻块，中央旧字最后退出，白面上的新字先从两侧拼出。",
+    "evidence": "本对话七帧拆解及拖动示意"
+  },
+  {
+    "id": "slanted-index-expand",
+    "title": "斜切目录原位展开",
+    "category": "转场动效",
+    "kind": "motion",
+    "path": "转场动效/slanted-index-expand",
+    "aliases": [
+      "平行四边形目录",
+      "斜切目录",
+      "目录原排展开"
+    ],
+    "summary": "斜切图带在原位加宽，邻项退让，同张底图接到章首。",
+    "evidence": "《作为社会主体的记者》目录及放映说明"
+  },
+  {
+    "id": "ring-scene-handoff",
+    "title": "镂空圆环换景",
+    "category": "转场动效",
+    "kind": "motion",
+    "path": "转场动效/ring-scene-handoff",
+    "aliases": [
+      "圆弧旋转",
+      "镂空圆环",
+      "人物破格换景",
+      "半圆换景"
+    ],
+    "summary": "固定圆环旋转，环后用相同尺寸换场，前层人物在对应位置交接。",
+    "evidence": "《作为社会主体的记者》选题背景与方法论"
+  },
+  {
+    "id": "paper-curl",
+    "title": "纸页连续卷翻",
+    "category": "转场动效",
+    "kind": "motion",
+    "path": "转场动效/paper-curl",
+    "aliases": [
+      "纸张翻面",
+      "报纸翻页",
+      "右下角卷页",
+      "书页卷翻"
+    ],
+    "summary": "从纸边起卷，展开背面与下页，纸纹与字随纸一起弯。",
+    "evidence": "《作为社会主体的记者》案例；《从报道到改变》新闻纸"
+  },
+  {
+    "id": "shared-object",
+    "title": "共享对象接到下一页",
+    "category": "转场动效",
+    "kind": "motion",
+    "path": "转场动效/shared-object",
+    "aliases": [
+      "共享元素",
+      "标志连续",
+      "章首人物平移",
+      "标题归位",
+      "共享对象贯穿页面",
+      "关键词成为结构"
+    ],
+    "summary": "同一对象从开场焦点移动到下一页的位置，身份连续。",
+    "evidence": "《阳狮集团五种模式研究》片头到封面；记者章首到正文"
+  },
+  {
+    "id": "diagonal-reveal",
+    "title": "斜向显影换场",
+    "category": "转场动效",
+    "kind": "motion",
+    "path": "转场动效/diagonal-reveal",
+    "aliases": [
+      "一撇遮罩",
+      "闪电显影",
+      "斜向遮罩",
+      "轴向揭幕"
+    ],
+    "summary": "同取景的淡底与实色层共用位置，斜形窗口掠过并承接新章。",
+    "evidence": "《作为社会主体的记者》方法论；既有遮罩揭幕方法"
+  },
+  {
+    "id": "star-drop",
+    "title": "星光聚滴与星河落版",
+    "category": "开场与谢幕",
+    "kind": "motion",
+    "path": "开场与谢幕/star-drop",
+    "aliases": [
+      "水滴星河",
+      "星光聚成水滴",
+      "水滴跟拍"
+    ],
+    "summary": "星光收进水滴，镜头随坠落下行，冲击扩成星河，短标题落位。",
+    "evidence": "智能传播试验班宣讲设计说明与开场"
+  },
+  {
+    "id": "drop-to-wave",
+    "title": "水滴起浪与潮头揭题",
+    "category": "开场与谢幕",
+    "kind": "motion",
+    "path": "开场与谢幕/drop-to-wave",
+    "aliases": [
+      "水滴浪花",
+      "浪先于标题",
+      "浪到潮头"
+    ],
+    "summary": "水滴触水后向前推开波面，到潮头时再出现标题。",
+    "evidence": "职业规划《怀一腔星火，赴时代潮头》分镜"
+  },
+  {
+    "id": "paper-curtain",
+    "title": "双侧报纸帘谢幕",
+    "category": "开场与谢幕",
+    "kind": "motion",
+    "path": "开场与谢幕/paper-curtain",
+    "aliases": [
+      "报纸帘",
+      "纸幕合拢",
+      "报纸往中间拉"
+    ],
+    "summary": "多片有纹理的报刊从两边合拢，最终停在致谢。",
+    "evidence": "《从报道到改变》《健康中国》《作为社会主体的记者》片尾"
+  },
+  {
+    "id": "credits-roll",
+    "title": "滚动书目与固定署名",
+    "category": "开场与谢幕",
+    "kind": "motion",
+    "path": "开场与谢幕/credits-roll",
+    "aliases": [
+      "电影片尾名单",
+      "流动参考文献",
+      "滚动参考文献"
+    ],
+    "summary": "书目在稳定窗口移动，成员与分工保持固定，观众可停下来读。",
+    "evidence": "《阳狮集团五种模式研究》和记者展演的参考文献页"
+  },
+  {
+    "id": "draw-link-and-frame",
+    "title": "描线成框与分流汇合",
+    "category": "逐步呈现",
+    "kind": "motion",
+    "path": "逐步呈现/draw-link-and-frame",
+    "aliases": [
+      "线条展开",
+      "线条描成框",
+      "分支汇合",
+      "连线动画"
+    ],
+    "summary": "由节点端口描出线，经过共同接点再分流或汇合。抵达时描框并显字。",
+    "evidence": "阳狮发展路径、记者理论方法与案例汇线"
+  },
+  {
+    "id": "premise-moves-up",
+    "title": "前提缩到页顶再展开",
+    "category": "逐步呈现",
+    "kind": "motion",
+    "path": "逐步呈现/premise-moves-up",
+    "aliases": [
+      "框整体上移",
+      "旧图缩小",
+      "原段缩到左栏"
+    ],
+    "summary": "已经讲完的一组前提收为上方参照，腾出正文解释空间。",
+    "evidence": "阳狮成效页和记者职业角色页"
+  },
+  {
+    "id": "step-ladder",
+    "title": "三级阶梯顺序展开",
+    "category": "逐步呈现",
+    "kind": "motion",
+    "path": "逐步呈现/step-ladder",
+    "aliases": [
+      "台阶上涨",
+      "阶梯式行动",
+      "三层阶梯"
+    ],
+    "summary": "台阶按叙事方向依次长出，最后一条弧线串起三级。",
+    "evidence": "健康治理三层框架；记者作品三级行动与弧线收束"
+  },
+  {
+    "id": "keywords-converge",
+    "title": "多问收束成中心词",
+    "category": "逐步呈现",
+    "kind": "motion",
+    "path": "逐步呈现/keywords-converge",
+    "aliases": [
+      "多问归并",
+      "关键词聚合",
+      "问题收束"
+    ],
+    "summary": "读完的问题各自靠向同一中心，最后突出共享概念。",
+    "evidence": "《当证据成为流量》问题归并；《王者荣耀》问题结构"
+  },
+  {
+    "id": "winding-timeline",
+    "title": "曲折时间轴连续推进",
+    "category": "图表与时间",
+    "kind": "motion",
+    "path": "图表与时间/winding-timeline",
+    "aliases": [
+      "曲折线段",
+      "脚印时间轴",
+      "蜿蜒折线",
+      "时间轴平移"
+    ],
+    "summary": "节点落在线上，曲折线沿阅读方向推进，短线引出两侧卡片，窗口跟着当前阶段平移。",
+    "evidence": "阳狮组织演变、健康治理六政策、记者主体能动"
+  },
+  {
+    "id": "vertical-track",
+    "title": "纵向轨道与节点切换",
+    "category": "图表与时间",
+    "kind": "motion",
+    "path": "图表与时间/vertical-track",
+    "aliases": [
+      "连续纵向轨道",
+      "阶段纵向滑动",
+      "左侧阶段轴"
+    ],
+    "summary": "同一窗口按顺序滑到下一个节点，右侧对应解释换到原位。",
+    "evidence": "阳狮服务模式纵向阶段切换；新闻专题时间轨道"
+  },
+  {
+    "id": "chart-reveal",
+    "title": "固定尺度逐项画图",
+    "category": "图表与时间",
+    "kind": "motion",
+    "path": "图表与时间/chart-reveal",
+    "aliases": [
+      "数据逐层构建",
+      "比例条显露",
+      "柱状图生长",
+      "图表原位标注"
+    ],
+    "summary": "在固定尺度内揭示真实长度，跟随讲述出现数字或注释。",
+    "evidence": "健康治理曲线；阳狮比例条；智能传播原生图表"
+  },
+  {
+    "id": "arrows-to-ring",
+    "title": "三支箭头连续形变成环",
+    "category": "图表与时间",
+    "kind": "motion",
+    "path": "图表与时间/arrows-to-ring",
+    "aliases": [
+      "箭头形变成圆环",
+      "三箭转环",
+      "箭头变圆环"
+    ],
+    "summary": "三条宽箭先出现，沿连续点位变为三段圆弧，原标签关系随组件移到环。",
+    "evidence": "健康治理综合观点末段的三红箭和环形收束"
+  },
+  {
+    "id": "paper-fan",
+    "title": "叠页展架原位展开",
+    "category": "材料与交互",
+    "kind": "motion",
+    "path": "材料与交互/paper-fan",
+    "aliases": [
+      "新闻纸展架",
+      "报纸堆叠",
+      "档案叠页展开",
+      "纸张扇形展开"
+    ],
+    "summary": "同一叠资料从中心铺开，纸页保持身份与来源。",
+    "evidence": "健康治理档案页；新闻专题纸页展架"
+  },
+  {
+    "id": "material-focus",
+    "title": "原位开卷细读与归位",
+    "category": "材料与交互",
+    "kind": "motion",
+    "path": "材料与交互/material-focus",
+    "aliases": [
+      "材料展厅",
+      "原件展开",
+      "案例详情内连播",
+      "总览展开为详情",
+      "语义缩放",
+      "材料展厅与纸页层次"
+    ],
+    "summary": "所选材料移到固定身份位，细读内容打开，关闭后回到原集合。",
+    "evidence": "新闻专题纸页移到侧锚；记者三本研究开合；阳狮案例详情"
+  },
+  {
+    "id": "evidence-highlight",
+    "title": "论点与原件对位高亮",
+    "category": "材料与交互",
+    "kind": "motion",
+    "path": "材料与交互/evidence-highlight",
+    "aliases": [
+      "观点与原文联动",
+      "原文高亮"
+    ],
+    "summary": "选定论点后高亮真实证据段，保留上下文与原件入口。",
+    "evidence": "健康治理政策原页；新闻伦理与记者原稿标注"
+  },
+  {
+    "id": "chapter-wheel",
+    "title": "裁切轮盘定位当前小节",
+    "category": "材料与交互",
+    "kind": "motion",
+    "path": "材料与交互/chapter-wheel",
+    "aliases": [
+      "章内轮盘",
+      "扇区切换",
+      "管理机制旋转"
+    ],
+    "summary": "轮盘露出当前扇区与相邻提示，旋转时右侧解释按同一状态切换。",
+    "evidence": "阳狮管理机制页面"
+  },
+  {
+    "id": "liquid-glass",
+    "title": "液态玻璃框成形",
+    "category": "材质与版式",
+    "kind": "motion",
+    "path": "材质与版式/liquid-glass",
+    "aliases": [
+      "液态玻璃",
+      "磨砂亚克力",
+      "玻璃文本框",
+      "紫玻璃"
+    ],
+    "summary": "透底、细亮边和暗部叠出厚度；框按文字职责和长度生长。",
+    "evidence": "智能传播紫色玻璃、阳狮浅金框、记者目录"
+  },
+  {
+    "id": "press-layout",
+    "title": "报纸标题与人物破格",
+    "category": "材质与版式",
+    "kind": "motion",
+    "path": "材质与版式/press-layout",
+    "aliases": [
+      "报纸版式",
+      "新闻纸风格",
+      "记者人物破格",
+      "薄页眉"
+    ],
+    "summary": "照片、报纸版线、章号和前层人物构成同一报纸语言，正文保持画布主空间。",
+    "evidence": "健康治理与记者展演的章首、正文和报纸栏目"
+  },
+  {
+    "id": "source-to-stage",
+    "title": "原稿到上屏与点击分镜",
+    "category": "内容编排",
+    "kind": "method",
+    "path": "../references/content-to-stage.md",
+    "aliases": [
+      "内容编排",
+      "原稿页",
+      "分镜",
+      "讲者停点"
+    ],
+    "summary": "用原稿页、主张证据和讲者停点划分场景，保留新版强调与页界。"
+  },
+  {
+    "id": "research-story",
+    "title": "研究汇报的证据链",
+    "category": "内容编排",
+    "kind": "method",
+    "path": "../references/research-arrangement-example.md",
+    "aliases": [
+      "研究汇报",
+      "图例口径",
+      "发现四点",
+      "四项发现"
+    ],
+    "summary": "沿问题、方法、图、例、发现和机制分配主画面与备查。"
+  },
+  {
+    "id": "spatial-grammar",
+    "title": "关系到空间和图像职责",
+    "category": "内容编排",
+    "kind": "method",
+    "path": "../references/composition-grammar.md",
+    "aliases": [
+      "关系构图",
+      "证据尺寸",
+      "图文分工"
+    ],
+    "summary": "先写关系端点、比较维度和图像职责，再选图、网格、时间轴或表。"
+  },
+  {
+    "id": "stage-rhythm",
+    "title": "全篇节奏与创意选型",
+    "category": "内容编排",
+    "kind": "method",
+    "path": "../references/theme-and-motion.md",
+    "aliases": [
+      "设计思路",
+      "章首",
+      "节奏",
+      "材质方法"
+    ],
+    "summary": "确定各章定位、证据细读和停点，根据内容选择视觉语法。"
+  },
+  {
+    "id": "project-brief",
+    "title": "演讲设计工作单",
+    "category": "内容编排",
+    "kind": "method",
+    "path": "../assets/project-brief.md",
+    "aliases": [
+      "项目工作单",
+      "新项目"
+    ],
+    "summary": "记录原稿范围、阅读方式、展示设备、动作、交付和验收。"
+  },
+  {
+    "id": "before-after",
+    "title": "同尺度对照与滑尺",
+    "category": "材料与交互",
+    "kind": "method",
+    "path": "../references/visual-patterns.md#b-证据数据与解释联动",
+    "aliases": [
+      "前后对照滑尺",
+      "双图同步定位"
+    ],
+    "summary": "尺度、时间和同一区域对应后，再考虑左右同位裁切。"
+  },
+  {
+    "id": "explanation-lab",
+    "title": "参数实验、遮蔽和预测揭示",
+    "category": "材料与交互",
+    "kind": "method",
+    "path": "../references/visual-patterns.md#d-让观众观察选择的后果",
+    "aliases": [
+      "参数驱动的解释实验",
+      "字段遮蔽与上下文检验",
+      "先预测、再揭示"
+    ],
+    "summary": "明确参数、假设、真实数据以及如何回到原讲述步骤。"
+  },
+  {
+    "id": "side-branch",
+    "title": "旁支比较与回主线",
+    "category": "材料与交互",
+    "kind": "method",
+    "path": "../references/content-to-stage.md#4-章节场景步骤旁支分别建模",
+    "aliases": [
+      "分支路径与回主线",
+      "返回栈"
+    ],
+    "summary": "将可选读与主讲分开，用稳定场景、步骤、焦点和滚动值返回。"
+  },
+  {
+    "id": "advanced-media",
+    "title": "三维、着色器与媒体关键帧",
+    "category": "材料与交互",
+    "kind": "method",
+    "path": "../references/visual-patterns.md#f-高投入先原型验证的实验方案",
+    "aliases": [
+      "DOM到WebGL的景深画廊",
+      "可拆解的三维结构",
+      "按讲述进度控制媒体",
+      "DOM文字与着色器配合"
+    ],
+    "summary": "需要空间解释或过程帧时再做原型，同时保留静态替代与回退。"
+  },
+  {
+    "id": "relation-focus",
+    "title": "关系网络与材料矩阵",
+    "category": "材料与交互",
+    "kind": "method",
+    "path": "../references/visual-patterns.md#c-推导结构和行动",
+    "aliases": [
+      "关系网络沿路径聚焦",
+      "材料聚合为矩阵"
+    ],
+    "summary": "逐边核对语义，将当前路径与整体结构保持同屏。"
+  },
+  {
+    "id": "show-runtime",
+    "title": "现场按键与步骤状态",
+    "category": "验收与交付",
+    "kind": "method",
+    "path": "../references/production-playbook.md",
+    "aliases": [
+      "遥控器",
+      "滚轮边界",
+      "快速连点",
+      "台上输入"
+    ],
+    "summary": "共用场景步骤，兼顾输入归属、窗口和复位。"
+  },
+  {
+    "id": "presenter-view",
+    "title": "讲者备注、双屏与排练",
+    "category": "验收与交付",
+    "kind": "method",
+    "path": "../references/presenter-and-rehearsal.md",
+    "aliases": [
+      "双屏",
+      "演讲者模式",
+      "备注",
+      "计时"
+    ],
+    "summary": "同步完整场景、步骤和失败恢复位置。"
+  },
+  {
+    "id": "offline-exports",
+    "title": "离线 HTML、原生 PPTX 与静态备份",
+    "category": "验收与交付",
+    "kind": "method",
+    "path": "../references/output-adapters.md",
+    "aliases": [
+      "离线交付",
+      "PDF",
+      "PPTX",
+      "断网"
+    ],
+    "summary": "映射输出状态及可编辑性，最后测试实际文件。"
+  },
+  {
+    "id": "case-audit",
+    "title": "可追证的案例复盘",
+    "category": "验收与交付",
+    "kind": "method",
+    "path": "../references/lessons.md",
+    "aliases": [
+      "复盘",
+      "失败模式",
+      "阳狮复盘"
+    ],
+    "summary": "修复实际失败层，保留原有状态与经验适用边界。"
+  },
+  {
+    "id": "maintain-library",
+    "title": "补录经验与回归",
+    "category": "验收与交付",
+    "kind": "method",
+    "path": "../references/maintenance.md",
+    "aliases": [
+      "更新技能",
+      "维护目录",
+      "新的动效包"
+    ],
+    "summary": "记录出处、版本、限制，补入目录与测试。"
+  }
+]
