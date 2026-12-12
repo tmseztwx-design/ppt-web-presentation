@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Look up a presentation effect or method and build an offline preview."""
+"""Find presentation styles, effects and methods, or build an offline preview."""
 from __future__ import annotations
 
 import argparse
 import difflib
 import html
 import json
+import os
 from pathlib import Path
 import re
 import sys
@@ -17,6 +18,35 @@ CATALOG = LIBRARY / "catalog.json"
 DIRECTORY = LIBRARY / "目录.md"
 RUNTIME = ROOT / "assets" / "motion"
 CATEGORIES = ("转场动效", "开场与谢幕", "逐步呈现", "图表与时间", "材料与交互", "材质与版式", "内容编排", "验收与交付")
+STYLE_GROUP = "风格"
+STYLE_OVERVIEW = "风格总览"
+STYLES = {
+    "新闻报刊": "press-editorial",
+    "星河玻璃": "stellar-glass",
+    "潮头叙事": "tidal-narrative",
+    "品牌研究": "brand-research",
+}
+SHARED_STYLE = "通用署名页"
+PAGE_TYPES = {"封面页": "cover", "目录页": "contents", "结束页": "ending"}
+CONTENT_GROUPS = {
+    "内容呈现动效": {
+        "转场动效": "motion-transitions",
+        "逐步呈现": "motion-stepwise",
+        "材料与交互": "motion-material-interaction",
+    },
+    "内容视觉呈现": {
+        "图表与时间": "visual-charts-timeline",
+        "材质与版式": "visual-material-layout",
+    },
+    "内容编排": {
+        "原稿与分镜": "arrangement-script",
+        "论证与节奏": "arrangement-argument",
+        "项目准备": "arrangement-brief",
+    },
+    "制作支持": {
+        "验收与交付": "support-delivery",
+    },
+}
 SCENE_KEYS = {"id", "before", "beforeNote", "after", "afterRight", "note", "labels", "values", "active", "columns", "rows", "object", "strips", "detail", "variant", "duration"}
 
 DEMO_CSS = """
@@ -95,6 +125,12 @@ def find_entry(entries: list[dict], query: str) -> dict:
     key = normalize(query)
     if not key:
         raise ValueError("请输入中文名、别名或调用 ID。")
+    if "/" in query:
+        path = query.strip().removeprefix("./").removeprefix("library/").rstrip("/")
+        path = path.removesuffix("/README.md").removesuffix("/example.json")
+        for entry in entries:
+            if path in (entry["path"], entry.get("legacy_path")):
+                return entry
     for field in ("id", "title"):
         exact = [entry for entry in entries if normalize(entry[field]) == key]
         if exact:
@@ -116,6 +152,10 @@ def find_entry(entries: list[dict], query: str) -> dict:
 
 def example(entry: dict) -> Path:
     return LIBRARY / entry["path"] / "example.json"
+
+
+def entry_target(entry: dict) -> str:
+    return entry["path"] + ("/README.md" if entry["kind"] == "motion" else "")
 
 
 def validate_scene(scene: dict, entry: dict) -> None:
@@ -155,46 +195,136 @@ def validate_scene(scene: dict, entry: dict) -> None:
                 raise ValueError("方块翻面示例的每列文字最多 7 字。")
 
 
+def taxonomy(entries: list[dict]) -> list[dict]:
+    locations = [
+        (f"style-{slug}-{page_id}", STYLE_GROUP, style, page)
+        for style, slug in STYLES.items()
+        for page, page_id in PAGE_TYPES.items()
+    ]
+    locations.append(("style-shared-pages-ending", STYLE_GROUP, SHARED_STYLE, "结束页"))
+    locations.extend(
+        (leaf_id, group, None, subcategory)
+        for group, subcategories in CONTENT_GROUPS.items()
+        for subcategory, leaf_id in subcategories.items()
+    )
+    return [
+        {
+            "id": leaf_id,
+            "group": group,
+            "style": style,
+            "subcategory": subcategory,
+            "entries": [
+                entry["id"] for entry in entries
+                if (entry["group"], entry.get("style"), entry["subcategory"]) == (group, style, subcategory)
+            ],
+        }
+        for leaf_id, group, style, subcategory in locations
+    ]
+
+
+def directory_table(entries: list[dict]) -> list[str]:
+    lines = ["| 名称 | 调用 ID | 用途 |", "| --- | --- | --- |"]
+    for entry in entries:
+        lines.append(f'| [{entry["title"]}]({entry_target(entry)}) | `{entry["id"]}` | {entry["summary"]} |')
+    return lines + [""]
+
+
 def chapter_directory(entries: list[dict]) -> str:
     motion = sum(entry["kind"] == "motion" for entry in entries)
-    lines = ["# 网页展演动效与方法目录", "",
-             f"共 {motion} 个可运行包，{len(entries) - motion} 项制作方法。用中文名、别名或调用 ID 选择。",
+    styles = sum(entry["kind"] == "style" for entry in entries)
+    methods = len(entries) - motion - styles
+    lines = ["# 网页展演案例库", "",
+             f"共 {styles} 套风格、{motion} 个可运行包和 {methods} 项页型与制作方法。用中文名、别名或调用 ID 选择。",
              "", "[构建及接入](README.md) · [作品与原方案的对应](来源与承接.md)", ""]
-    for group in CATEGORIES:
-        lines += [f"## {group}", "", "| 名称 | 调用 ID | 用途 |", "| --- | --- | --- |"]
-        for entry in entries:
-            if entry["category"] != group:
-                continue
-            path = entry["path"] + ("/README.md" if entry["kind"] == "motion" else "")
-            lines.append(f'| [{entry["title"]}]({path}) | `{entry["id"]}` | {entry["summary"]} |')
-        lines.append("")
+    by_id = {entry["id"]: entry for entry in entries}
+    leaves = taxonomy(entries)
+    lines += ["## 风格", "", "先选适合演讲主题的视觉语言，再为封面、目录和结束安排各自的任务。", ""]
+    for style in (*STYLES, SHARED_STYLE):
+        lines += [f"### {style}", ""]
+        if style in STYLES:
+            profile = by_id[STYLES[style]]
+            lines += [f'[{profile["title"]}]({entry_target(profile)})（`{profile["id"]}`）'
+                      f'。{profile["summary"]}', ""]
+        for leaf in leaves:
+            if leaf["style"] == style:
+                lines += [f'#### {leaf["subcategory"]}', ""]
+                lines += directory_table([by_id[key] for key in leaf["entries"]])
+    for group in CONTENT_GROUPS:
+        lines += [f"## {group}", ""]
+        for leaf in leaves:
+            if leaf["group"] == group:
+                lines += [f'### {leaf["subcategory"]}', ""]
+                lines += directory_table([by_id[key] for key in leaf["entries"]])
     return "\n".join(lines)
+
+
+def compatibility_files(entry: dict) -> dict[Path, bytes]:
+    if "legacy_path" not in entry:
+        return {}
+    key = entry["id"]
+    category = entry["category"]
+    if (entry["kind"] != "motion" or not re.fullmatch(r"[a-z][a-z0-9-]+", key)
+            or category not in CATEGORIES or entry["legacy_path"] != f"{category}/{key}"):
+        raise ValueError(f"旧动效路径有误 {key}。")
+    legacy = LIBRARY / entry["legacy_path"]
+    target = os.path.relpath(LIBRARY / entry_target(entry), legacy)
+    pointer = f'# {entry["title"]}\n\n[查看当前说明]({target})。调用 ID 为 `{entry["id"]}`。\n'
+    return {
+        legacy / "README.md": pointer.encode("utf-8"),
+        legacy / "example.json": example(entry).read_bytes(),
+    }
 
 
 def validate_catalog(entries: list[dict]) -> None:
     ids = set()
     titles = set()
+    paths = set()
     tracked = set()
+    leaves = taxonomy(entries)
+    routes = {(leaf["group"], leaf["style"], leaf["subcategory"]) for leaf in leaves}
+    routes.update((STYLE_GROUP, style, STYLE_OVERVIEW) for style in STYLES)
+    for leaf in leaves:
+        if not leaf["entries"]:
+            raise ValueError(f'分类缺少条目 {leaf["id"]}。')
     for entry in entries:
         key = entry["id"]
         title = normalize(entry["title"])
-        if not re.fullmatch(r"[a-z][a-z0-9-]+", key) or key in ids or title in titles:
+        if not re.fullmatch(r"[a-z][a-z0-9-]+", key) or key in ids or not title or title in titles:
             raise ValueError(f"缺失或重复的 ID／标题 {key}。")
-        if entry["category"] not in CATEGORIES or entry["kind"] not in {"motion","method"} or not entry["aliases"]:
+        category = entry["category"]
+        group = entry["group"]
+        style = entry.get("style")
+        subcategory = entry["subcategory"]
+        kind = entry["kind"]
+        route = (group, style, subcategory)
+        if route not in routes or category not in (*CATEGORIES, STYLE_OVERVIEW, *PAGE_TYPES) or not entry["aliases"]:
             raise ValueError(f"缺失有效类别、类型或别名 {key}。")
+        if kind not in {"motion", "method", "style"} or (kind == "style") != (subcategory == STYLE_OVERVIEW):
+            raise ValueError(f"类别与条目类型不符 {key}。")
         ids.add(key)
         titles.add(title)
-        if entry["kind"] == "motion":
-            path = LIBRARY / entry["path"]
-            if path.parent.name != entry["category"] or path.name != key or not (path / "README.md").is_file():
-                raise ValueError(f"动效包路径或说明有误 {key}。")
-            scene = read_json(path / "example.json")
-            validate_scene(scene,entry)
-            tracked.add((path / "example.json").resolve())
-        else:
-            target = (LIBRARY / entry["path"].split("#",1)[0]).resolve()
-            if not target.is_relative_to(ROOT) or not target.is_file():
-                raise ValueError(f"方法引用不存在 {key}。")
+        folder = Path(group, style, subcategory) if style else Path(group, subcategory)
+        if kind == "style":
+            if key != STYLES[style] or entry["path"] != str(folder.parent / "README.md"):
+                raise ValueError(f"风格总览路径或 ID 有误 {key}。")
+        if kind == "motion":
+            if entry["path"] != str(folder / key):
+                raise ValueError(f"动效包路径有误 {key}。")
+            validate_scene(read_json(example(entry)), entry)
+            tracked.add(example(entry).resolve())
+        path = (LIBRARY / entry_target(entry).split("#", 1)[0]).resolve()
+        if not path.is_relative_to(ROOT) or not path.is_file():
+            raise ValueError(f"说明或方法引用不存在 {key}。")
+        if entry["path"] in paths:
+            raise ValueError(f"有多个条目指向同一位置 {key}。")
+        paths.add(entry["path"])
+        for old_file, contents in compatibility_files(entry).items():
+            if not old_file.is_file() or old_file.read_bytes() != contents:
+                raise ValueError(f"旧路径转接未同步 {key}。运行 scripts/library.py directory。")
+            if old_file.suffix == ".json":
+                tracked.add(old_file.resolve())
+    if any(style_id not in ids for style_id in STYLES.values()):
+        raise ValueError("风格缺少总览。")
     if tracked != {item.resolve() for item in LIBRARY.rglob("example.json")}:
         raise ValueError("有动效目录未登记。")
     if DIRECTORY.read_text(encoding="utf-8") != chapter_directory(entries):
@@ -203,7 +333,7 @@ def validate_catalog(entries: list[dict]) -> None:
 
 def build(entry: dict, output: Path, config: Path | None) -> None:
     if entry["kind"] != "motion":
-        raise ValueError("此条目是制作方法。用 show 打开参考。")
+        raise ValueError("此条目可用 show 打开参考。build 适用于可运行包。")
     original = read_json(example(entry))
     spec = dict(original)
     if config:
@@ -239,35 +369,57 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     command = parser.add_subparsers(dest="command",required=True)
     all_entries = command.add_parser("list")
-    all_entries.add_argument("--category",choices=CATEGORIES)
+    all_entries.add_argument("--category", choices=CATEGORIES, help="按兼容类别筛选")
+    all_entries.add_argument("--group", choices=(STYLE_GROUP, *CONTENT_GROUPS))
+    all_entries.add_argument("--style", choices=(*STYLES, SHARED_STYLE))
+    subcategories = tuple(name for group in CONTENT_GROUPS.values() for name in group)
+    all_entries.add_argument("--subcategory", choices=(STYLE_OVERVIEW, *PAGE_TYPES, *subcategories))
     show = command.add_parser("show")
     show.add_argument("name")
     render = command.add_parser("build")
     render.add_argument("name")
     render.add_argument("output",type=Path)
     render.add_argument("--config",type=Path)
+    outline = command.add_parser("taxonomy", help="列出目录叶分类与调用 ID")
+    outline.add_argument("--json", action="store_true")
     command.add_parser("directory")
     command.add_parser("check")
     args = parser.parse_args()
     entries = read_json(CATALOG)
     try:
         if args.command == "directory":
-            DIRECTORY.write_text(chapter_directory(entries),encoding="utf-8")
+            DIRECTORY.write_text(chapter_directory(entries), encoding="utf-8")
+            for entry in entries:
+                for path, contents in compatibility_files(entry).items():
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes(contents)
         elif args.command == "check":
             validate_catalog(entries)
             print(f"目录有 {len(entries)} 项，目录、配置、路径和参考已核对。")
+        elif args.command == "taxonomy":
+            leaves = taxonomy(entries)
+            if args.json:
+                print(json.dumps(leaves, ensure_ascii=False, indent=2))
+            else:
+                for leaf in leaves:
+                    label = "/".join(filter(None, (leaf["group"], leaf["style"], leaf["subcategory"])))
+                    print(f'{leaf["id"]}\t{label}\t{", ".join(leaf["entries"])}')
         elif args.command == "list":
+            filters = {field: getattr(args, field) for field in ("category", "group", "style", "subcategory")}
+            active_filters = {field: value for field, value in filters.items() if value}
             for entry in entries:
-                if not args.category or args.category == entry["category"]:
-                    print(f'{entry["category"]}\t{entry["id"]}\t{entry["title"]}')
+                if all(entry.get(field) == value for field, value in active_filters.items()):
+                    category = entry["category"]
+                    if args.group or args.style or args.subcategory:
+                        category = "/".join(filter(None, (entry["group"], entry.get("style"), entry["subcategory"])))
+                    print(f'{category}\t{entry["id"]}\t{entry["title"]}')
         else:
             entry = find_entry(entries,args.name)
             if args.command == "show":
-                suffix = "/README.md" if entry["kind"] == "motion" else ""
                 print(entry["title"])
                 print(entry["summary"])
-                target, _, fragment = entry["path"].partition("#")
-                path = str((LIBRARY / (target + suffix)).resolve())
+                target, _, fragment = entry_target(entry).partition("#")
+                path = str((LIBRARY / target).resolve())
                 print(path + ("#" + fragment if fragment else ""))
                 if entry["kind"] == "motion":
                     print(example(entry))

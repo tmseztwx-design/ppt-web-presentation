@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+"""Verify training covers the live taxonomy and gates acceptance on a review."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import subprocess
+import sys
+
+import training
+
+
+def command(*args, success=True):
+    run = subprocess.run(
+        [sys.executable, str(Path(training.__file__)), *map(str, args)],
+        text=True, capture_output=True, check=False,
+    )
+    if (run.returncode == 0) != success:
+        raise AssertionError(run.stdout + run.stderr)
+    return run.stdout
+
+
+with TemporaryDirectory(prefix="ppt-training-test-") as directory:
+    root = Path(directory)
+    record = root/"batch.json"
+    preview = root/"draft.html"
+    preview.write_text("<!doctype html><p>Local review example</p>", encoding="utf-8")
+    command("start", record, "--date", "2026-12-12")
+    batch = training.open_round(record)
+    assert [item["leaf"] for item in batch["items"]] == training.taxonomy()
+    assert all(item["status"] == "queued" for item in batch["items"])
+    command("start", record, "--date", "2026-12-12", success=False)
+    leaf = "motion-transitions"
+    options = ["--reference", "https://example.com/sample", "--license","test fixture",
+               "--preview", str(preview)+"#case", "--verification", "offline playback checked"]
+    decision = ["decide", record, leaf]
+    submit = ["submit", record, leaf]
+    command(*decision, "--decision", "accept", "--feedback", "Explicit example approval", success=False)
+    command(*submit, "--candidate", "T14-A", *options)
+    command(*submit, "--candidate", "T14-B", *options, success=False)
+    command(*decision, "--decision", "revise", "--feedback", "Adjust start frame")
+    command(*submit, "--candidate", "T14-A", *options, success=False)
+    command(*submit, "--candidate", "T14-B", *options)
+    command(*decision, "--decision", "accept", "--feedback", "Explicit example approval")
+    assert "已通过 1" in command("report", record)
+    item = training.item_for(training.open_round(record),leaf)
+    assert [entry["action"] for entry in item["history"]] == ["submit","revise","submit","accept"]
+    single = root/"single.json"
+    command("start", single, "--date", "2026-12-12", "--leaf", leaf)
+    assert len(training.open_round(single)["items"]) == 1
+    with training.edit_round(single):
+        command("submit", single, leaf, "--candidate", "LOCK", *options, success=False)
+    assert training.item_for(training.open_round(single),leaf)["status"] == "queued"
+print("Verified full taxonomy coverage and queued → review → revise → review → accept.")
