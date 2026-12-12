@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Maintain a manually started training round against the current catalog taxonomy."""
+"""Record user-directed exercises against explicitly selected catalog leaves."""
 from __future__ import annotations
 
 import argparse
@@ -89,9 +89,11 @@ def required(value: str) -> str:
 def submit(item: dict, candidate: str, reference: str, rights: str, preview: str, verification: str) -> None:
     if item["status"] not in {"queued","revise","rejected"}:
         raise ValueError("先为当前候选登记用户意见，再提交修订稿。")
-    url = urlsplit(required(reference))
-    if url.scheme not in {"https","http"} or not url.hostname or url.username or url.password:
-        raise ValueError("来源需填写不含凭据的网页地址。")
+    reference = required(reference)
+    if reference.lower().startswith(("https:", "http:")):
+        url = urlsplit(reference)
+        if not url.hostname or url.username or url.password:
+            raise ValueError("网页来源需填写不含凭据的地址。")
     location = Path(required(preview).partition("#")[0]).expanduser()
     if not location.is_file():
         raise ValueError(f"找不到本机预览 {location}。")
@@ -127,7 +129,7 @@ def main() -> None:
     start = commands.add_parser("start")
     start.add_argument("record",type=Path)
     start.add_argument("--date",required=True)
-    start.add_argument("--leaf",action="append",help="Only for a single-category practice.")
+    start.add_argument("--leaf", action="append", required=True, help="Repeat for each user-directed category.")
     summary = commands.add_parser("report")
     summary.add_argument("record",type=Path)
     addition = commands.add_parser("submit")
@@ -143,12 +145,10 @@ def main() -> None:
     args = parser.parse_args()
     try:
         if args.command == "start":
-            leaves = taxonomy()
-            if args.leaf:
-                selected = set(args.leaf)
-                leaves = [leaf for leaf in leaves if leaf["id"] in selected]
-                if len(leaves) != len(selected):
-                    raise ValueError("部分指定叶节点不存在。")
+            selected = set(args.leaf)
+            leaves = [leaf for leaf in taxonomy() if leaf["id"] in selected]
+            if len(leaves) != len(selected):
+                raise ValueError("部分指定叶节点不存在。")
             with edit_round(args.record):
                 new_round(args.record,args.date,leaves)
         elif args.command == "report":

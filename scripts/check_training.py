@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify training covers the live taxonomy and gates acceptance on a review."""
+"""Verify explicit training scope, reference recording, and user review."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import subprocess
@@ -23,11 +23,14 @@ with TemporaryDirectory(prefix="ppt-training-test-") as directory:
     record = root/"batch.json"
     preview = root/"draft.html"
     preview.write_text("<!doctype html><p>Local review example</p>", encoding="utf-8")
-    command("start", record, "--date", "2026-12-12")
-    batch = training.open_round(record)
-    assert [item["leaf"] for item in batch["items"]] == training.taxonomy()
-    assert all(item["status"] == "queued" for item in batch["items"])
     command("start", record, "--date", "2026-12-12", success=False)
+    assert not record.exists()
+    scope = ["--leaf", "motion-transitions", "--leaf", "motion-stepwise"]
+    command("start", record, "--date", "2026-12-12", *scope)
+    batch = training.open_round(record)
+    assert {item["leaf"]["id"] for item in batch["items"]} == {"motion-transitions", "motion-stepwise"}
+    assert all(item["status"] == "queued" for item in batch["items"])
+    command("start", record, "--date", "2026-12-12", *scope, success=False)
     leaf = "motion-transitions"
     options = ["--reference", "https://example.com/sample", "--license","test fixture",
                "--preview", str(preview)+"#case", "--verification", "offline playback checked"]
@@ -49,4 +52,11 @@ with TemporaryDirectory(prefix="ppt-training-test-") as directory:
     with training.edit_round(single):
         command("submit", single, leaf, "--candidate", "LOCK", *options, success=False)
     assert training.item_for(training.open_round(single),leaf)["status"] == "queued"
-print("Verified full taxonomy coverage and queued → review → revise → review → accept.")
+    local_reference = "本对话用户提供的截图与反馈"
+    options[1] = local_reference
+    command("submit", single, leaf, "--candidate", "USER-01", *options)
+    command("decide", single, leaf, "--decision", "reject", "--feedback", "用户认为此版本不能使用")
+    item = training.item_for(training.open_round(single), leaf)
+    assert item["status"] == "rejected"
+    assert item["history"][0]["reference"] == local_reference
+print("Verified explicit scope, user-provided reference, and review decisions.")
