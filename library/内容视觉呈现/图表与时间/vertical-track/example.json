@@ -1,0 +1,10 @@
+{
+  "id": "vertical-track",
+  "labels": [
+    "准备",
+    "实施",
+    "复查",
+    "反馈"
+  ],
+  "variant": "vertical"
+}

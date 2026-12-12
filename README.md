@@ -2,7 +2,7 @@
 
 把文稿转成由讲者掌握节奏、帮助观众理解的网页式PPT。
 
-当前技能版本：**1.7.0**（2026-12-09）。
+当前技能版本：**1.8.1**（2026-12-12）。
 
 这是一套供AI制作代理读取的技能与方法库，覆盖内容转译、视觉叙事、关系构图、交互状态、动效、屏幕适配、验收及离线交付。制作时由代理使用所在环境的文件、浏览器和开发工具完成实现；仓库本身不附带通用的一键生成器。
 
@@ -23,15 +23,22 @@
 
 ## 调用已整理的动效
 
-[查看完整目录](library/目录.md)，按中文名、别名或调用 ID 查找 24 个可运行包和 15 项制作方法。动效示例可单独导出为本地 HTML，也可用现有讲述状态控制。
+[查看完整目录](library/目录.md)。先按风格选择封面、目录和结束页，再选内容呈现动效、内容视觉呈现与内容编排。验收与交付列在制作支持。目录保留 24 个可运行包及原有制作方法，并增加风格与页型说明。动效示例可导出为本地 HTML，也可用现有讲述状态控制。
 
 ```bash
-python3 scripts/library.py list --category 转场动效
+python3 scripts/library.py list --group 风格 --style 新闻报刊
+python3 scripts/library.py list --group 内容呈现动效 --subcategory 转场动效
 python3 scripts/library.py show '红白方块'
 python3 scripts/library.py build tile-flip /tmp/tile-flip.html
 ```
 
 [阅读调用和接入方式](library/README.md) · [查看旧方案与作品依据](library/来源与承接.md)
+
+## 内容编排与训练
+
+[从文稿分析到改稿的 pptmaker 方法](references/pptmaker-content-workflow.md)联读原稿、制作指令、可辨认的成品改版和后续反馈，给出逐段标注、上屏分配、讲述停点及按症状修改的办法。
+
+[训练规则](training/训练规则.md)以用户给的截图、视频、文稿、链接或反馈为起点。按用户指定的目标逐项训练，记录对照依据与用户意见。只有用户接受的候选才进入正式素材库。
 
 ## 安装
 
