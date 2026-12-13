@@ -1,0 +1,9 @@
+{
+  "id": "material-focus",
+  "labels": [
+    "案卷 A",
+    "案卷 B",
+    "案卷 C"
+  ],
+  "after": "材料摘录与核对"
+}

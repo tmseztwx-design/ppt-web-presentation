@@ -20,5 +20,6 @@ jobs:
         run: |
           python scripts/validate_skill.py
           python scripts/library.py check
+          python scripts/check_training.py
       - name: Exercise offline motion packages in Chrome
         run: python scripts/check_motion.py

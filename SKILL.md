@@ -2,8 +2,8 @@
 name: ppt-web-presentation
 description: 制作、改版、优化或复盘网页式PPT、HTML幻灯片和交互式演讲展演；将原稿映射到可讲述的页面，设计视觉叙事、动效、屏幕适配与离线交付，并可按用户要求更新本技能。适用于“PPT网页制作”“演讲网页”“网页展演”，不用于普通营销网站或仅需PPTX文件的任务。
 metadata:
-  version: "1.7.0"
-  updated: "2026-12-09"
+  version: "1.8.1"
+  updated: "2026-12-12"
 ---
 
 # PPT网页制作
@@ -14,9 +14,13 @@ metadata:
 
 用户说出中文名、动作别名或 ID 时，先从[完整目录](library/目录.md)定位包。模糊名称同时看用途和原作；如「红白方块」对应「方块翻面换字」，「报纸往中间拉」对应「双侧报纸帘谢幕」。用 `python3 scripts/library.py show '名称'` 定位说明与示例；用 `python3 scripts/library.py build '名称' <新文件.html>` 构建可拖动的离线示例。已有展演按[接入说明](library/README.md)把组件绑定到项目原有的页、步与回退状态。沿用已确认的版式、长文层和出处，替换示例文字与素材，再按包的验收动作核对。
 
+## 从风格和讲述任务选型
+
+[目录](library/目录.md)先列风格。选定风格后，分别设计封面、目录和结束页，让章首、导航与收束共用同一视觉语言。正文中进一步决定内容怎样动（转场、逐步呈现、材料与交互）、内容怎样被画出（图表与时间、材质与版式），以及原稿怎样成为讲述（内容编排）。已确认的风格、页界和讲者停点随项目保留。
+
 ## 按任务读取
 
-- 新建、内容重排或反馈“堆字／逻辑不清”：先读 [从文稿到可讲述的画面](references/content-to-stage.md) 的「先交出能讲的编排」，再读 [制作流程与实现规范](references/production-playbook.md)。研究汇报含多组样本、图表和案例时，参照 [研究汇报编排实例](references/research-arrangement-example.md) 推导自己的讲述路径。
+- 新建、内容重排或反馈“堆字／逻辑不清”：先读[从文稿分析到改稿的 pptmaker 方法](references/pptmaker-content-workflow.md)，再结合 [从文稿到可讲述的画面](references/content-to-stage.md) 的「先交出能讲的编排」和 [制作流程与实现规范](references/production-playbook.md)。研究汇报含多组样本、图表和案例时，参照 [研究汇报编排实例](references/research-arrangement-example.md) 推导自己的讲述路径。
 - 将用户分镜落实为网页，或设计液态玻璃、逐段连线、曲折时间轴和主题开场：读[网页展演的设计经验](references/presentation-design-practice.md)。优先按最新稿件核对页界、真实上屏内容和每次点击。
 - 设计关系图、比较表或复杂图文：读 [空间构图方法](references/composition-grammar.md)，将已核实的内容关系落实为区域、路径、图文与边界。
 - 设计主题、版式或动效：先读 [主题与动效](references/theme-and-motion.md)，选型时读 [视觉与交互方案库](references/visual-patterns.md)，按内容关系选型；提出推荐组合、关键画面和取舍，不只罗列特效名称。
@@ -24,6 +28,7 @@ metadata:
 - 需要讲者备注、双屏或排练：读 [演讲者与排练](references/presenter-and-rehearsal.md)，按场景与步骤关联画面、讲述和现场控制。
 - 网页同时需要PPTX、PDF或图片备份：读 [多载体输出](references/output-adapters.md)，先决定保留的讲述状态、可编辑性与损失，再选转换工具。
 - 用户要求把新经验加入技能：读 [更新与回归办法](references/maintenance.md)，在当前技能原地维护。
+- 用户提出训练并提供参考材料或明确指定来源时，读[训练规则](training/训练规则.md)。按用户给的材料和要求练习。由用户决定练什么、以什么为准。样例经用户接受后才可入库。
 
 小改只加载相关资料。用户仅要方案或复盘时交付相应成果，不顺带改动、发布网站。用户要求实现时完成实现、必要验证及已约定交付，不停在建议。
 

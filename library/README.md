@@ -1,6 +1,6 @@
 # 查找和调用网页展演动效
 
-从[完整目录](目录.md)按用途选包。每个动效目录有中文名、调用 ID、别名、原作出处、关键帧、参数示例和回归动作。制作方法的入口沿用原参考文件。
+从[完整目录](目录.md)先确定风格及页型，再按正文需要选包。每个动效目录有中文名、调用 ID、别名、原作出处、关键帧、参数示例和回归动作。制作方法的入口沿用原参考文件。
 
 ## 在 Codex 中调用
 
@@ -13,7 +13,9 @@
 在技能目录运行。
 
 ```bash
-python3 scripts/library.py list --category 转场动效
+python3 scripts/library.py list --group 风格 --style 新闻报刊
+python3 scripts/library.py list --group 内容呈现动效 --subcategory 转场动效
+python3 scripts/library.py taxonomy --json
 python3 scripts/library.py show '红白方块'
 python3 scripts/library.py build tile-flip /tmp/tile-flip.html
 ```
@@ -51,4 +53,4 @@ python3 scripts/library.py build tile-flip /tmp/tile-flip.html
 - 预览使用通用文字和图形。实际采用同一物件、同一份证据或图片时，沿用项目的真实数据、资产身份与出处。
 - 一个目录代表一种主机制。相近变体在目录下列别名；有独立分镜和不同输入的变体用自己的 ID。新增包时更新 `catalog.json` 并运行 `python3 scripts/library.py directory`，再验证实际输入和回退。
 
-[原稿编排](../references/content-to-stage.md) · [制作与输入](../references/production-playbook.md) · [维护办法](../references/maintenance.md)
+[pptmaker 编排与改稿](../references/pptmaker-content-workflow.md) · [训练规则](../training/训练规则.md) · [原稿编排](../references/content-to-stage.md) · [制作与输入](../references/production-playbook.md) · [维护办法](../references/maintenance.md)
